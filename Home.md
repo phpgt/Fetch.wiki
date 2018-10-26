@@ -1,27 +1,9 @@
-// What is fetch?
+The Fetch API provides an interface for fetching resources, typically across the network. It will seem familiar to anyone who has used `XMLHttpRequest`, but the new API provides a more powerful and flexible feature set.
 
-// This project brings fetch to the server.
+This project brings the fetch API to the server in PHP, so you can use the same syntax that you are used to in JavaScript to perform blocking or non-blocking HTTP requests within your PHP applications.
 
 # Why do we need another HTTP library?
 
-// PHP has such deep ties with the web platform. PHP.Gt's mission is to bring well known web technologies to server side languages.
+Although PHP is a general purpose programming language, it has such deep ties with the web platform. PHP.Gt's mission is to bring well known web technologies to server side web development and drive PHP development forward into the modern day.
 
-// There are plenty of other more widely adopted PHP Http clients, but outside of PHP they are not known by web developers at all.
-
-// Fetch is an upcoming web standard. This is the PHP implementation.
-
-# Using this guide
-
-Navigate to a particular section of this guide using the menu, or read through each section by clicking through the links at the bottom of each page.
-
-Sections of the guide:
-
-// TODO: Sections.
-
-# Help and support
-
-// TODO.
-
-# Contributing
-
-// TODO.
+There are plenty of other more widely adopted PHP HTTP clients, but outside of PHP they are not known by web developers at all. Fetch is a standard API for making HTTP requests and handling their responses as streams. This is the PHP implementation.
