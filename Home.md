@@ -1,4 +1,6 @@
-The [Fetch API] provides an interface for fetching resources, typically across the network. It will seem familiar to anyone who has used `XMLHttpRequest`, but the new API provides a more powerful and flexible feature set.
+The [Fetch API] provides an interface for fetching resources, typically across the network. It's a web standard, defined at https://fetch.spec.whatwg.org/#fetch-method.
+
+It will seem familiar to anyone who has used `XMLHttpRequest`, but the new API provides a more powerful and flexible feature set.
 
 This project brings the fetch API to the server in PHP, so you can use the same syntax that you are used to in JavaScript to perform blocking or non-blocking HTTP requests within your PHP applications.
 
