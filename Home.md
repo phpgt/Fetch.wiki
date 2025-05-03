@@ -1,8 +1,8 @@
 The [Fetch API] provides an interface for fetching resources, typically across the network. It's a web standard, defined at https://fetch.spec.whatwg.org/#fetch-method.
 
-The Fetch API is standardised in all modern web browsers in JavaScript and is well known to web developers around the world.
+The Fetch API is a standard feature of modern browsers and is familiar to most web developers.
 
-This project brings the fetch API to the server in PHP, so you can use the same syntax and promise-based workflow that you are used to in JavaScript to perform blocking or non-blocking HTTP requests within your PHP applications.
+This project brings the fetch API to the server in PHP, so you can use the same syntax and promise-based workflow as in JavaScript, enabling both blocking and non-blocking HTTP requests within your PHP applications. Since version 1.2.1, `await` functions are available to simplify working with Promises by directly returning their resolved value.
 
 ## Why do we need yet another HTTP library?
 
