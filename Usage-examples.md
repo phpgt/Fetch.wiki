@@ -193,6 +193,16 @@ $http->wait();
 
 Example output:
 
+```
+Cat as a Service responded with a binary file with the following attributes:
+Response size: 212471
+File type: image/jpeg
+Written 212468 bytes.
+Photo written to /tmp/cat.jpg
+```
+
+Example file contents at /tmp/cat.jpg:
+
 ![A photo of a random cat, provided by cataas.com](https://cataas.com/cat)
 
 ## Example 4: Multiple concurrent fetch
