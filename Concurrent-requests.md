@@ -60,7 +60,7 @@ $http->all()->then(function() {
 Concurrent work becomes especially useful when combined with abort signals. We can give each request its own controller and then cancel only the ones we no longer need.
 
 ```php
-use Gt\Fetch\AbortController;
+use GT\Fetch\AbortController;
 
 $first = new AbortController();
 $second = new AbortController();

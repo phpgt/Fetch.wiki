@@ -1,7 +1,7 @@
 In most cases, constructing the main `Http` object is very simple:
 
 ```php
-use Gt\Fetch\Http;
+use GT\Fetch\Http;
 
 $http = new Http();
 ```
@@ -42,7 +42,7 @@ The second argument is the loop interval used by the internal async timer. In no
 
 ### cURL classes
 
-The final two arguments exist mainly for testing and specialised integration. They allow custom cURL wrapper classes to be injected instead of the standard `Gt\Curl\Curl` and `Gt\Curl\CurlMulti`.
+The final two arguments exist mainly for testing and specialised integration. They allow custom cURL wrapper classes to be injected instead of the standard `GT\Curl\Curl` and `GT\Curl\CurlMulti`.
 
 ## One `Http` object or many?
 

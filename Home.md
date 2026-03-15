@@ -20,7 +20,7 @@ That makes code easier to move between environments, and easier to reason about 
 What does the library provide?
 ------------------------------
 
-At the centre of the library is the `Gt\Fetch\Http` object. It provides:
+At the centre of the library is the `GT\Fetch\Http` object. It provides:
 
 + `fetch()` for non-blocking HTTP requests that return a Promise
 + `awaitFetch()` for a blocking style when we just want the `Response`

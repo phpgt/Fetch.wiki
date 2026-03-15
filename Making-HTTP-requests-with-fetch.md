@@ -1,12 +1,12 @@
-The `fetch()` function is the heart of the library. It accepts either a URL-like input or a PSR-7 request object, and returns a Promise that resolves with a `Gt\Http\Response`.
+The `fetch()` function is the heart of the library. It accepts either a URL-like input or a PSR-7 request object, and returns a Promise that resolves with a `GT\Http\Response`.
 
 ## A basic request
 
 Here is the smallest useful example:
 
 ```php
-use Gt\Fetch\Http;
-use Gt\Http\Response;
+use GT\Fetch\Http;
+use GT\Http\Response;
 
 $http = new Http();
 
@@ -36,7 +36,7 @@ Here we can see three distinct stages:
 
 ## What does the first Promise resolve with?
 
-The first Promise resolves with a `Gt\Http\Response`. This allows us to inspect:
+The first Promise resolves with a `GT\Http\Response`. This allows us to inspect:
 
 + `status`
 + `ok`
@@ -67,9 +67,9 @@ $http->fetch("https://example.com/message.txt")
 If the request has already been constructed elsewhere in the application, we do not need to rebuild it as an init array. `fetch()` accepts any PSR-7 `RequestInterface`.
 
 ```php
-use Gt\Http\Header\RequestHeaders;
-use Gt\Http\Request;
-use Gt\Http\Uri;
+use GT\Http\Header\RequestHeaders;
+use GT\Http\Request;
+use GT\Http\Uri;
 
 $request = new Request(
 	"GET",

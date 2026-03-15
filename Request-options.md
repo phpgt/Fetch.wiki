@@ -40,7 +40,7 @@ If a header has multiple values, an array of values may be provided.
 
 ## `body`
 
-The request body may be a `string`, associative `array`, or `Gt\Http\FormData`.
+The request body may be a `string`, associative `array`, or `GT\Http\FormData`.
 
 ### Sending a string body
 
@@ -57,7 +57,7 @@ $http->fetch("https://example.com/api", [
 ### Sending form data
 
 ```php
-use Gt\Http\FormData;
+use GT\Http\FormData;
 
 $formData = new FormData();
 $formData->set("name", "Mark Zuckerberg");
@@ -71,7 +71,7 @@ $http->fetch("https://postman-echo.com/post", [
 
 ### Uploading files
 
-If a `FormData` item contains a `SplFileObject` or `Gt\Http\File`, it will be prepared for cURL file upload automatically.
+If a `FormData` item contains a `SplFileObject` or `GT\Http\File`, it will be prepared for cURL file upload automatically.
 
 See [[usage examples]] for a complete upload example.
 
@@ -142,7 +142,7 @@ $http->fetch("https://example.com/api", [
 `signal` is used to abort a request before it completes.
 
 ```php
-use Gt\Fetch\AbortController;
+use GT\Fetch\AbortController;
 
 $controller = new AbortController();
 

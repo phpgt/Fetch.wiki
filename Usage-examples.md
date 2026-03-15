@@ -16,10 +16,10 @@ Here we can see the standard fetch workflow very clearly:
 + finish the request batch with `wait()`
 
 ```php
-use Gt\Fetch\Http;
-use Gt\Http\Response;
-use Gt\Json\JsonKvpObject;
-use Gt\Json\JsonPrimitive\JsonArrayPrimitive;
+use GT\Fetch\Http;
+use GT\Http\Response;
+use GT\Json\JsonKvpObject;
+use GT\Json\JsonPrimitive\JsonArrayPrimitive;
 
 $http = new Http();
 
@@ -71,13 +71,13 @@ It shows:
 + setting the request method
 + sending a request body
 + decoding JSON in the response
-+ working with type-safe getters from `Gt\Json`
++ working with type-safe getters from `GT\Json`
 
 ```php
-use Gt\Fetch\Http;
-use Gt\Http\FormData;
-use Gt\Http\Response;
-use Gt\Json\JsonObject;
+use GT\Fetch\Http;
+use GT\Http\FormData;
+use GT\Http\Response;
+use GT\Json\JsonObject;
 
 $formData = new FormData();
 $formData->set("name", "Mark Zuckerberg");
@@ -122,9 +122,9 @@ It demonstrates:
 + handling binary downloads
 
 ```php
-use Gt\Fetch\Http;
-use Gt\Http\Blob;
-use Gt\Http\Response;
+use GT\Fetch\Http;
+use GT\Http\Blob;
+use GT\Http\Response;
 
 $http = new Http();
 $http->fetch("https://cataas.com/cat")
@@ -175,11 +175,11 @@ File: `example/06-request-object.php`
 This example shows that `fetch()` does not need to be given a URL string. We can pass a PSR-7 `RequestInterface` instead.
 
 ```php
-use Gt\Fetch\Http;
-use Gt\Http\Header\RequestHeaders;
-use Gt\Http\Request;
-use Gt\Http\Response;
-use Gt\Http\Uri;
+use GT\Fetch\Http;
+use GT\Http\Header\RequestHeaders;
+use GT\Http\Request;
+use GT\Http\Response;
+use GT\Http\Uri;
 
 $request = new Request(
 	"GET",
@@ -207,8 +207,8 @@ File: `example/07-abort-request.php`
 This example introduces `AbortController`. It starts a request, aborts it, and then finishes the batch.
 
 ```php
-use Gt\Fetch\AbortController;
-use Gt\Fetch\Http;
+use GT\Fetch\AbortController;
+use GT\Fetch\Http;
 
 $http = new Http();
 $controller = new AbortController();

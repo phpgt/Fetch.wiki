@@ -7,8 +7,8 @@ For those cases, the library supports abort signals.
 To cancel a request, create an `AbortController` and pass its signal to the request:
 
 ```php
-use Gt\Fetch\AbortController;
-use Gt\Fetch\Http;
+use GT\Fetch\AbortController;
+use GT\Fetch\Http;
 
 $http = new Http();
 $controller = new AbortController();

@@ -3,7 +3,7 @@ The easiest way to understand Fetch is to see the overall shape of the code firs
 ### 1. Create an `Http` object
 
 ```php
-use Gt\Fetch\Http;
+use GT\Fetch\Http;
 
 $http = new Http();
 ```
@@ -11,7 +11,7 @@ $http = new Http();
 ### 2. Call `fetch()` and work with the `Response`
 
 ```php
-use Gt\Http\Response;
+use GT\Http\Response;
 
 $http->fetch("https://api.github.com/orgs/phpgt/repos")
 	->then(function(Response $response) {
@@ -42,7 +42,7 @@ This is the basic pattern we will use throughout the rest of the documentation:
 The `Response` object
 ---------------------
 
-The first promise returned from `fetch()` resolves with a `Gt\Http\Response`. From there we can inspect headers and status immediately, and then choose how to read the body.
+The first promise returned from `fetch()` resolves with a `GT\Http\Response`. From there we can inspect headers and status immediately, and then choose how to read the body.
 
 The most common body helpers are:
 
