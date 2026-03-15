@@ -1,20 +1,50 @@
-The [Fetch API] provides an interface for fetching resources, typically across the network. It's a web standard, defined at https://fetch.spec.whatwg.org/#fetch-method.
+The [Fetch API] is a web standard for making HTTP requests in a promise-based way. If you have used `fetch()` in the browser, the core idea will already feel familiar: make a request, work with a `Response`, and choose whether to wait for one request or run many at the same time.
 
-The Fetch API is a standard feature of modern browsers and is familiar to most web developers.
+This project brings that workflow to PHP. Under the hood it uses cURL, but the public API is designed to feel closer to the browser than to traditional PHP HTTP clients.
 
-This project brings the fetch API to the server in PHP, so you can use the same syntax and promise-based workflow as in JavaScript, enabling both blocking and non-blocking HTTP requests within your PHP applications. Since version 1.2.1, `await` functions are available to simplify working with Promises by directly returning their resolved value.
+Why use Fetch in PHP?
+---------------------
 
-## Why do we need yet another HTTP library?
+There is no shortage of HTTP clients in PHP, and if you already have a preferred tool there is no need to replace it. The purpose of this project is a little different.
 
-[There are already so many HTTP libraries in the PHP ecosystem][http-client-packagist]. If you want to use the most popular, [use Guzzle][guzzle]. If you want the simplest (and built-in to PHP), [use cURL][curl]. Nearly every PHP developer will be familiar with these two APIs. So why do we need another?
+PHP.Gt focuses on bringing familiar web standards to server-side PHP. With Fetch, we can use a very similar mental model on both the client and the server:
 
-PHP.Gt's mission is to bring well-known **web standards** to server-side PHP development. By adopting the Fetch API on the server, developers can write code that feels consistent across client and server environments. This reduces cognitive overhead, especially in full-stack or isomorphic applications, and encourages cleaner, more declarative code. Rather than inventing new paradigms for the server, this library embraces the same standards that developers already know and trust from the web platform.
++ create a request
++ receive a `Response`
++ process the body as text, JSON or a blob
++ run multiple requests concurrently
++ optionally cancel a request with an abort signal
 
-***
+That makes code easier to move between environments, and easier to reason about when we are building systems that span browser and server code.
 
-Take a look at some [[usage examples]].
+What does the library provide?
+------------------------------
+
+At the centre of the library is the `Gt\Fetch\Http` object. It provides:
+
++ `fetch()` for non-blocking HTTP requests that return a Promise
++ `awaitFetch()` for a blocking style when we just want the `Response`
++ `wait()` to complete all queued requests
++ `all()` to run all queued requests and resolve when everything has finished
+
+Requests may be configured with familiar fetch-style options such as:
+
++ `method`
++ `headers`
++ `body`
++ `redirect`
++ `referrer`
++ `integrity`
++ `keepalive`
++ `signal`
+
+There is also support for passing a PSR-7 `RequestInterface` directly to `fetch()`, which makes interop straightforward if the request has already been built elsewhere in your application.
+
+Getting started
+---------------
+
+If you are new to the library, start with the [[overview]]. From there we will look at constructing `Http` objects, making requests, choosing how to wait for them, and using the request options that are currently implemented.
+
+When you want to see complete scripts, take a look at the [[usage examples]] page, which mirrors the runnable files in the repository's `example/` directory.
 
 [Fetch API]: https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API
-[http-client-packagist]: https://packagist.org/?query=http-client
-[guzzle]: https://github.com/guzzle/guzzle
-[curl]: https://www.php.net/manual/en/book.curl.php

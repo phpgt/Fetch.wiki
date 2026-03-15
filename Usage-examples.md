@@ -1,8 +1,19 @@
-You can run all of these examples from the `examples/` directory of this project's repository.
+The repository contains a small `example/` directory with runnable scripts. This page walks through them and explains what each one demonstrates.
+
+If you prefer to learn by reading complete scripts rather than isolated snippets, this is the best place to start.
 
 ## Example 1: Basic fetch
 
-Here we are performing a basic fetch of a JSON endpoint. The endpoint is https://api.github.com/orgs/phpgt/repos and it lists all of the PHP.GT repositories along with other information.
+File: `example/01-basic-fetch.php`
+
+This example performs a simple GET request to the GitHub API and then decodes the JSON response.
+
+Here we can see the standard fetch workflow very clearly:
+
++ queue the request with `fetch()`
++ inspect the `Response`
++ decode the body with `json()`
++ finish the request batch with `wait()`
 
 ```php
 use Gt\Fetch\Http;
@@ -49,34 +60,24 @@ $http->fetch("https://api.github.com/orgs/phpgt/repos")
 $http->wait();
 ```
 
-Example output:
-
-```
-Got a response. Processing JSON... 
-SUCCESS: Json promise resolved!
-
-PHP.Gt has the following repositories: WebEngine, Dom, Csrf, Config, www.php.gt, Database, StyleGuide, Fetch,
-Curl, DomTemplate, Build, Http, Input, Cookie, Session, ProtectedGlobal,
-CssXPath, Cli, DomValidation, Installer, SqlBuilder, Cron, Logger, Server,
-Daemon, Sync, Async, Promise, TypeSafeGetter, DataObject.
-```
-
 ## Example 2: POST request
 
-This example performs a POST request to the postman-echo web service. Posting data to this service will echo it back in the response, along with metadata about the request and response. It's a useful service for testing APIs.
+File: `example/02-post-request.php`
+
+This example posts `FormData` to [Postman Echo](https://docs.postman-echo.com/) and then reads the JSON representation of what the server received.
+
+It shows:
+
++ setting the request method
++ sending a request body
++ decoding JSON in the response
++ working with type-safe getters from `Gt\Json`
 
 ```php
 use Gt\Fetch\Http;
 use Gt\Http\FormData;
 use Gt\Http\Response;
 use Gt\Json\JsonObject;
-
-/*
- * This example uses postman-echo.com do test the request/response.
- * See https://docs.postman-echo.com/ for more information.
- */
-
-// Example: Post form data to the echo server.
 
 $formData = new FormData();
 $formData->set("name", "Mark Zuckerberg");
@@ -85,8 +86,6 @@ $formData->set("email", "zuck@fb.com");
 
 $http = new Http();
 $http->fetch("https://postman-echo.com/post", [
-// All of the request parameters can be passed directly here, or alternatively
-// the fetch() function can take a PSR-7 RequestInterface object.
 	"method" => "POST",
 	"body" => $formData,
 ])
@@ -94,8 +93,7 @@ $http->fetch("https://postman-echo.com/post", [
 		if(!$response->ok) {
 			throw new RuntimeException("Error posting to Postman Echo.");
 		}
-// Postman Echo servers respond with a JSON representation of the request
-// that was received.
+
 		return $response->json();
 	})
 	->then(function(JsonObject $json) {
@@ -106,50 +104,27 @@ $http->fetch("https://postman-echo.com/post", [
 		foreach($formObject->asArray() as $key => $value) {
 			echo "$key = $value" . PHP_EOL;
 		}
-
-		$firstName = strtok($formObject->getString("name"), " ");
-		$dob = $formObject->getDateTime("dob");
-		$age = date("Y") - $dob->format("Y");
-		echo PHP_EOL;
-		echo "$firstName is $age years old!" . PHP_EOL;
-	})
-	->catch(function(Throwable $error) {
-		echo "An error occurred: ", $error->getMessage();
 	});
 
-// To execute the above Promise(s), call wait() or all().
 $http->wait();
-die("done waiting");
-```
-
-Example output:
-
-```
-The Postman Echo server received the following form fields:
-name = Mark Zuckerberg
-dob = 1984-05-14
-email = zuck@fb.com
-
-Mark is 41 years old!
-done waiting
 ```
 
 ## Example 3: Download a JPG
 
-This example uses Cat-as-a-Service API to request a random photo of a cat. When the data is received, it's saved to a temporary file on disk.
+File: `example/03-download-jpg.php`
+
+This example fetches a binary response from Cat as a Service and saves it to disk.
+
+It demonstrates:
+
++ checking response headers
++ converting the body to a `Blob`
++ handling binary downloads
 
 ```php
-<?php
 use Gt\Fetch\Http;
 use Gt\Http\Blob;
 use Gt\Http\Response;
-
-/*
- * This example uses Cat-as-a-Service API to request a random photo of a cat.
- * See https://cataas.com/ for more information.
- */
-
-// Example: Download an image from the API and store in the temp directory.
 
 $http = new Http();
 $http->fetch("https://cataas.com/cat")
@@ -164,154 +139,86 @@ $http->fetch("https://cataas.com/cat")
 	return $response->blob();
 })
 ->then(function(Blob $blob) {
-	switch($blob->type) {
-	case "image/jpeg":
-		$extension = "jpg";
-		break;
-
-	case "image/png":
-		$extension = "png";
-		break;
-
-	default:
-		echo $blob->type . " type is not supported." . PHP_EOL;
-		exit(1);
-	}
-
-	$file = new SplFileObject("/tmp/cat.$extension", "w");
+	$file = new SplFileObject("/tmp/cat.jpg", "w");
 	$bytesWritten = $file->fwrite($blob);
 	echo "Written $bytesWritten bytes." . PHP_EOL;
 	echo "Photo written to " . $file->getPathname() . PHP_EOL;
-})
-->catch(function(Throwable $reason) {
-	echo "There was an error caught: ", $reason->getMessage(), PHP_EOL;
 });
 
-// To execute the above Promise(s), call wait() or all().
 $http->wait();
 ```
-
-Example output:
-
-```
-Cat as a Service responded with a binary file with the following attributes:
-Response size: 212471
-File type: image/jpeg
-Written 212468 bytes.
-Photo written to /tmp/cat.jpg
-```
-
-Example file contents at /tmp/cat.jpg:
-
-![A photo of a random cat, provided by cataas.com](https://cataas.com/cat)
 
 ## Example 4: Multiple concurrent fetch
 
-Here we will perform the same requests as in examples 1-3 above, but this time the requests will be dispatched and processed concurrently. There is no guarantee which response will resolve first, but once `$http->wait()` is called, all of the work will be completed before the next line of PHP is hit - the output "Done!" will only appear after all HTTP activity has completed.
+File: `example/04-multiple-concurrent-fetch.php`
 
-```
-use Gt\Fetch\Http;
-use Gt\Http\Blob;
-use Gt\Http\Response;
-use Gt\Json\JsonKvpObject;
-use Gt\Json\JsonPrimitive\JsonArrayPrimitive;
+This script queues several unrelated requests and lets them resolve together.
 
-$getJsonFromResponse = function(Response $response) {
-	if(!$response->ok) {
-		throw new RuntimeException("Can't retrieve Github's API on $response->uri");
-	}
-
-	return $response->json();
-};
-$listReposFromJson = function(JsonArrayPrimitive $json) {
-	echo "SUCCESS: Json promise resolved!", PHP_EOL;
-	echo "PHP.Gt has the following repositories: ";
-	$repoList = [];
-	/** @var JsonKvpObject $item */
-	foreach($json->getPrimitiveValue() as $item) {
-		array_push($repoList, $item->getString("name"));
-	}
-
-	echo wordwrap(implode(", ", $repoList)) . ".";
-	echo PHP_EOL, PHP_EOL;
-};
-$errorHandler = function(Throwable $reason) {
-	echo "ERROR: ", PHP_EOL, $reason->getMessage(), PHP_EOL, PHP_EOL;
-};
-
-$http = new Http();
-
-$http->fetch("https://api.github.com/orgs/phpgt/repos")
-	->then($getJsonFromResponse)
-	->then($listReposFromJson)
-	->catch($errorHandler);
-
-$http->fetch("https://github.com/phpgt/__this-does-not-exist")
-	->then($getJsonFromResponse)
-	->then($listReposFromJson)
-	->catch($errorHandler);
-
-$http->fetch("https://cataas.com/cat")
-	->then(function(Response $response) {
-		return $response->blob();
-	})
-	->then(function(Blob $blob) {
-		$file = new SplFileObject("/tmp/cat", "w");
-		$bytesWritten = $file->fwrite($blob);
-		echo "Written $bytesWritten bytes.", PHP_EOL;
-		echo "Type: $blob->type", PHP_EOL;
-		echo "Photo written to ", $file->getPathname(), PHP_EOL, PHP_EOL;
-	});
-
-$http->wait();
-echo "Done!", PHP_EOL;
-```
+It is a good example of the main async advantage of the library: we can declare all of the work first and then allow the internal loop to complete it.
 
 ## Example 5: Upload a file
 
-Fetch is not just for downloading HTTP responses. Part of the request can contain data, such as form data or in this case, a file upload. In this example, the script creates a new `SplFileObject` pointing to itself, and then uploads the script to postman-echo.com.
+File: `example/05-upload-file.php`
 
-After the file has uploaded, we check the response and echo the size of the file received on the server.
+Here we build a `FormData` object that includes a file upload. The file is posted to Postman Echo, which returns the uploaded content in the response body.
+
+This demonstrates:
+
++ multipart form uploads
++ using `FormData` with files
++ handling the JSON response afterwards
+
+## Example 6: Passing a request object
+
+File: `example/06-request-object.php`
+
+This example shows that `fetch()` does not need to be given a URL string. We can pass a PSR-7 `RequestInterface` instead.
 
 ```php
 use Gt\Fetch\Http;
-use Gt\Http\FormData;
+use Gt\Http\Header\RequestHeaders;
+use Gt\Http\Request;
 use Gt\Http\Response;
-use Gt\Json\JsonObject;
+use Gt\Http\Uri;
 
-$formData = new FormData();
-$formData->set("upload", new SplFileObject(__FILE__));
+$request = new Request(
+	"GET",
+	new Uri("https://api.github.com/orgs/phpgt/repos"),
+	new RequestHeaders()
+);
 
 $http = new Http();
-$http->fetch("https://postman-echo.com/post", [
-	"method" => "POST",
-	"headers" => [
-		"Content-type" => "multipart/form-data"
-	],
-	"body" => $formData,
-])
+$http->fetch($request)
 	->then(function(Response $response) {
-		if(!$response->ok) {
-			throw new RuntimeException("Error uploading file to Postman Echo.");
-		}
+		echo "Status: ", $response->status, PHP_EOL;
 		return $response->json();
 	})
-	->then(function(JsonObject $json) {
-		foreach($json->asArray()["files"] as $fileName => $data) {
-			echo $fileName . " - " . strlen($data) . " bytes", PHP_EOL;
-		}
-	})
-	->catch(function(Throwable $error) {
-		echo "An error occurred: ", $error->getMessage();
+	->then(function($json) {
+		echo "Received ", count($json->getPrimitiveValue()), " repositories.", PHP_EOL;
 	});
 
 $http->wait();
-die("done waiting");
 ```
 
-Example output:
+## Example 7: Cancelling a download
 
+File: `example/07-abort-request.php`
+
+This example introduces `AbortController`. It starts a request, aborts it, and then finishes the batch.
+
+```php
+use Gt\Fetch\AbortController;
+use Gt\Fetch\Http;
+
+$http = new Http();
+$controller = new AbortController();
+
+$http->fetch("https://example.com/large-file.zip", [
+	"signal" => $controller->signal,
+]);
+
+$controller->abort();
+$http->wait();
 ```
-05-upload-file.php - 1237 bytes
-done waiting
-```
+
+The point of the example is the control flow rather than the output. When we need to stop one request out of several, or stop several with one shared signal, this is the mechanism to use.
