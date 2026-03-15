@@ -1,13 +1,13 @@
 The [Fetch API] is a web standard for making HTTP requests in a promise-based way. If you have used `fetch()` in the browser, the core idea will already feel familiar: make a request, work with a `Response`, and choose whether to wait for one request or run many at the same time.
 
-This project brings that workflow to PHP. Under the hood it uses cURL, but the public API is designed to feel closer to the browser than to traditional PHP HTTP clients.
+This project brings that workflow to PHP. Behind the scenes it uses cURL (specifically `curl_multi` for concurrency), but the public API is designed to feel as close to the browser's fetch API as possible.
 
-Why use Fetch in PHP?
----------------------
+Why do we need yet another HTTP library?
+----------------------------------------
 
 There is no shortage of HTTP clients in PHP, and if you already have a preferred tool there is no need to replace it. The purpose of this project is a little different.
 
-PHP.Gt focuses on bringing familiar web standards to server-side PHP. With Fetch, we can use a very similar mental model on both the client and the server:
+PHP.GT focuses on bringing familiar web standards to server-side PHP. With Fetch, we can use a very similar mental model on both the client and the server:
 
 + create a request
 + receive a `Response`
@@ -40,8 +40,7 @@ Requests may be configured with familiar fetch-style options such as:
 
 There is also support for passing a PSR-7 `RequestInterface` directly to `fetch()`, which makes interop straightforward if the request has already been built elsewhere in your application.
 
-Getting started
----------------
+*****
 
 If you are new to the library, start with the [[overview]]. From there we will look at constructing `Http` objects, making requests, choosing how to wait for them, and using the request options that are currently implemented.
 
