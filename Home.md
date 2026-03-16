@@ -5,7 +5,7 @@ This project brings that workflow to PHP. Behind the scenes it uses cURL (specif
 Why do we need yet another HTTP library?
 ----------------------------------------
 
-There is no shortage of HTTP clients in PHP, and if you already have a preferred tool there is no need to replace it. The purpose of this project is a little different.
+There is no shortage of HTTP clients in PHP, and if you already have a preferred tool there is no need to replace it. The purpose of this project is to bring the consistency of web standards to your server-side code.
 
 PHP.GT focuses on bringing familiar web standards to server-side PHP. With Fetch, we can use a very similar mental model on both the client and the server:
 
