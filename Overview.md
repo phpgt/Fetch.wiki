@@ -85,4 +85,6 @@ $http->wait();
 
 Here we can see the intent clearly: set up all of the work first, then wait for it to complete. This is often much easier to read than deeply nested synchronous request code.
 
+*****
+
 In the next section we will look at [[constructing Http objects]].
