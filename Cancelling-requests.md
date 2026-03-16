@@ -70,5 +70,3 @@ The usage pattern is deliberately close to browser fetch:
 + call `abort()`
 
 The important difference is in behaviour after cancellation. In browser fetch, aborting produces a well-defined `AbortError` rejection. In this library, the transfer is stopped through cURL's progress callback. That means the cancellation mechanism is present, but it is not currently modelled as a dedicated browser-style abort exception.
-
-This is still very useful, but it is worth keeping in mind if we are expecting browser-identical semantics.
