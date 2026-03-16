@@ -167,4 +167,6 @@ The `cache` option is recognised, but is not currently implemented.
 
 That means the safest approach is to treat this library as _fetch-inspired_ rather than as a byte-for-byte browser implementation. The familiar shape is there, but only the options that make sense server-side are active.
 
+*****
+
 In the next section we will look at [[waiting for responses]].
