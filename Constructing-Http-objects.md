@@ -60,4 +60,6 @@ $http->wait();
 
 If two sets of requests are unrelated, it is perfectly reasonable to use separate `Http` objects for clarity.
 
+*****
+
 In the next section we will make our first request with [[making HTTP requests with fetch]].
