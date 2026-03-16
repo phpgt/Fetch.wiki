@@ -58,4 +58,6 @@ As a rule of thumb:
 
 None of these approaches is more "correct" than the others. It is mostly about choosing the clearest expression for the job at hand.
 
+*****
+
 The next section looks specifically at [[concurrent requests]].
