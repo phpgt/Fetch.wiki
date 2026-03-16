@@ -72,4 +72,6 @@ $first->abort();
 $http->wait();
 ```
 
-That behaviour is described in more detail in [[cancelling requests]].
+*****
+
+The abort behaviour is described in more detail in [[cancelling requests]].
