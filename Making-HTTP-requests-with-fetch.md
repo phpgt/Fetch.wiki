@@ -106,6 +106,8 @@ $http->fetch("https://example.com/api")
 	});
 ```
 
+*****
+
 For longer examples, take a look at [[usage examples]].
 
 The next section covers the supported [[request options]].
