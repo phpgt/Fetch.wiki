@@ -1,4 +1,4 @@
-In most cases, constructing the main `Http` object is very simple:
+In most cases, constructing the main `Http` object can be done without any parameters:
 
 ```php
 use GT\Fetch\Http;
